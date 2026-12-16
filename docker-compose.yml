@@ -1,0 +1,17 @@
+# Local Postgres only. Production uses Neon through the Vercel Marketplace.
+services:
+  db:
+    image: postgres:17
+    ports:
+      # Loopback only: the password below is public, so the port must not be
+      # reachable from the network this machine is on.
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: market_master
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

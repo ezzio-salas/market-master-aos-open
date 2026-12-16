@@ -1,0 +1,1 @@
+CREATE INDEX "login_attempts_ip_created_at" ON "login_attempts" USING btree ("ip","created_at");

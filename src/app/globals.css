@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/*
+ * AOS design tokens, from the Figma identity frame. Components reference the
+ * token utilities (bg-signal, text-muted, type-label…) and never raw values.
+ * The interface is light only: there is no dark theme in the designs.
+ */
+@theme {
+  --color-signal: #ff642d;
+  --color-ink: #20221e;
+  --color-paper: #f2efe7;
+  --color-sheet: #fffdfa;
+  --color-rule: #ccc8bd;
+  --color-tint: #ffe0cc;
+  --color-ready: #285b3e;
+  --color-muted: #66675f;
+  --color-well: #e8e4da;
+  --color-review: #a9360c;
+  --color-danger: #a9360c;
+
+  --radius-control: 8px;
+  /* Chips, checkboxes and compact tabs. */
+  --radius-chip: 4px;
+
+  /* The 1440 reference frame: content never grows wider than this. */
+  --container-frame: 1440px;
+
+  /* Tablet starts at Tailwind's default md (768px); desktop at 1200px. */
+  --breakpoint-desk: 75rem;
+}
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@utility type-overline {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+@utility type-caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+}
+
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+@utility type-body-compact {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+@utility type-button {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+/* Compact interface labels in the sans face: mode tabs, canvas tools. */
+@utility type-control {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+@utility type-section {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 29px;
+  font-weight: 700;
+}
+
+@utility type-section-compact {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 600;
+}
+
+@utility type-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 40px;
+  font-weight: 700;
+}
+
+/* Editorial display type: size is set per use, the rest is constant. */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+/* Outer page gutters: 20px mobile, 24px tablet, 32px desktop. */
+@utility gutter {
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 24px;
+  }
+  @media (width >= 75rem) {
+    padding-inline: 32px;
+  }
+}
+
+/* Visible focus on every interactive element. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * For controls that are themselves dark. The ring is drawn inside the
+ * control: outside it would be paper on the paper page and not show.
+ */
+@utility focus-ring-paper {
+  &:focus-visible {
+    outline: 2px solid var(--color-paper);
+    outline-offset: -4px;
+  }
+}
+
+/*
+ * Extends the pressable area of a control that is drawn smaller than 44px to
+ * the minimum touch target, without changing how it looks or is laid out.
+ */
+@utility touch-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@layer base {
+  :root {
+    /* Height of the fixed mobile dock, safe-area inset included. */
+    --dock-height: calc(62px + max(23px, env(safe-area-inset-bottom)));
+  }
+
+  /* Controls that are shown but not built yet. */
+  :where([aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+
+  :where(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex]
+  ):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Nothing here depends on motion: honour the request to do without it. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
