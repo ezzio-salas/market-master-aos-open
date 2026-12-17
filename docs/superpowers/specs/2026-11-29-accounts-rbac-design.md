@@ -1,6 +1,6 @@
 # Users, workspaces and roles: design
 
-Related: #18 (remove sample data from the signed-in app), #20 (welcome tour).
+Related work: removing sample data from the signed-in app, and the welcome tour.
 
 ## Intent
 
@@ -44,8 +44,8 @@ and read.
   ownership.
 - Sending invitation emails. An invite shows up when the person signs in.
 - Screens for editing agent context, and per-workspace provider API keys
-  (#20).
-- Removing sample data from the signed-in screens (#18).
+  (the welcome tour).
+- Removing sample data from the signed-in screens.
 - An audit log. Syncing roles to or from Auth0.
 
 ## Anti-goals
@@ -91,7 +91,7 @@ One Drizzle migration (`0003`).
   `brandName`, `voice`, `instructions` (free text), `settings` (jsonb, default
   `{}`), `updatedBy`, `updatedAt`. This is the home for "custom data and
   settings for the agents' context". The columns are a starting point; the
-  screens that edit it, and what agents read from it, are designed in #20.
+  screens that edit it, and what agents read from it, are designed with the welcome tour.
 - **`login_attempts`** is dropped. Nothing has written to it since Auth0.
 
 `workspaces` is unchanged.
@@ -225,7 +225,7 @@ a screen hides the controls a role cannot use and says who can.
 On `feat/19-accounts-rbac`, in two parts:
 
 1. Model, provisioning, session, permission map, and enforcement on the
-   existing surfaces. This covers every acceptance item of #19. **Built.**
+   existing surfaces. This covers every acceptance item of this work. **Built.**
 2. Members, invites and switching. The tables are in the migration; the
    screens and actions are not built yet.
 
